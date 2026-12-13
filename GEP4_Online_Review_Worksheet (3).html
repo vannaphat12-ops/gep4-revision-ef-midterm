@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEP4 Online Review Worksheet</title>
+<style>
+:root{--navy:#23466f;--blue:#397db5;--pale:#eef5fc;--orange:#fff4e6;--ink:#253247;--green:#18734b;--red:#b33b3b}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font:16px/1.55 Arial,sans-serif}
+header{background:linear-gradient(120deg,#23466f,#4c8fc4);color:white;text-align:center;padding:26px 16px}
+header h1{margin:0;font-size:clamp(23px,4vw,32px)}header p{margin:5px 0 0}
+main{max-width:980px;margin:20px auto;padding:0 14px 40px}
+.progressbox,section{background:#fff;border-radius:15px;box-shadow:0 3px 12px #17324d12}
+.progressbox{padding:14px 18px;margin-bottom:16px}.track{height:9px;background:#e5ebf2;border-radius:20px;margin-top:7px;overflow:hidden}.bar{height:100%;width:0;background:#39a477}
+section{padding:20px;margin:16px 0}.part{font-size:13px;color:var(--blue);font-weight:bold;letter-spacing:1px;text-transform:uppercase}
+h2{margin:2px 0 15px;color:var(--navy)}h3{font-size:18px;color:var(--navy);margin:0 0 5px}
+.task{padding:17px 0;border-top:1px solid #e7edf3}.task:first-of-type{border-top:0;padding-top:0}
+.instruction{color:#5d6d80;margin:0 0 12px}.q{background:#f8fafd;padding:12px 14px;border-radius:10px;margin:10px 0}
+.q p{margin:0 0 8px;font-weight:600}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:7px}
+.choice{display:flex;align-items:flex-start;gap:8px;border:1px solid #dce5ee;background:white;border-radius:8px;padding:7px 9px;cursor:pointer;font-weight:normal}
+input[type=radio]{margin-top:4px;accent-color:var(--blue)}
+input[type=text],select{font:inherit;padding:8px 10px;border:1px solid #cbd6e2;border-radius:8px;background:#fff;color:var(--ink);max-width:100%}
+input[type=text]{width:min(100%,430px)}select{width:min(100%,440px)}
+.wordbox{background:var(--orange);padding:12px 14px;border-radius:10px;margin:8px 0 12px}.wordbox span{display:inline-block;margin:2px 10px 2px 0}
+.feedback{font-weight:bold;margin-top:7px}.ok{color:var(--green)}.no{color:var(--red)}.example{background:#edf6ff;border-left:4px solid #6d9ecb;padding:11px 13px;border-radius:7px;margin:10px 0}
+.example p{margin:3px 0}
+.email{line-height:2.1;background:#f8fafd;padding:14px;border-radius:9px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+button{border:0;border-radius:9px;padding:12px 19px;font-size:15px;font-weight:bold;cursor:pointer}
+#submit{background:var(--navy);color:white}#reset{background:#e5edf5;color:var(--navy)}
+#result{display:none;background:#eaf7f0;padding:16px;border-radius:12px;font-weight:bold;font-size:18px}
+.note{font-size:13px;color:#64748b}
+@media(max-width:600px){section{padding:15px}.choices{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><h1>GEP4 – Online Review Worksheet</h1><p>Vocabulary & Grammar • Complete all tasks and check your answers</p></header>
+<main>
+<div class="progressbox"><strong id="progressText">0 questions answered</strong><div class="track"><div class="bar" id="bar"></div></div><div class="note">Some tasks require you to type your answers. Read each instruction carefully.</div></div>
+<section><div class="part">Part I</div><h2>Vocabulary</h2>
+<div class="task"><h3>Task 1 – Choose the correct word</h3><p class="instruction">Select the best answer to complete each sentence.</p><div id="v1"></div></div>
+<div class="task"><h3>Task 2 – Complete the words</h3><p class="instruction">Read each clue and type the complete word correctly.</p><div class="example"><strong>Example:</strong> The prince lives in a p_______ . <strong>Answer:</strong> palace</div><div id="v2"></div></div>
+<div class="task"><h3>Task 3 – Complete the lists</h3><p class="instruction">Read each sequence. Type the missing ordinal number, day, month, or season correctly.</p><div class="example"><strong>Example:</strong> thirty-first, ________, thirty-third → <strong>Thirty-second</strong></div><div id="v3"></div></div>
+<div class="task"><h3>Task 4 – Complete the sentences</h3><p class="instruction">Choose the correct word from the box for each sentence. Use each word once.</p><div class="wordbox"><strong>Word box:</strong><br><span>valuable</span><span>city centre</span><span>sunny</span><span>competition</span><span>keep fit</span><span>parking space</span></div><div id="v4"></div></div>
+</section>
+<section><div class="part">Part II</div><h2>Grammar</h2>
+<div class="task"><h3>Task 1 – Multiple choice</h3><p class="instruction">Choose the correct answer.</p><div id="g1"></div></div>
+<div class="task"><h3>Task 2 – Put the words in order</h3><p class="instruction">Arrange the words to make a correct sentence or question. Type the complete sentence, including capital letters and punctuation.</p>
+<div class="example"><strong>Example:</strong> can / swim / she → <strong>She can swim.</strong></div><div id="g2"></div></div>
+<div class="task"><h3>Task 3 – Find and correct the mistake</h3><p class="instruction">Each sentence has ONE mistake. Type the whole sentence correctly.</p>
+<div class="example"><strong>Example:</strong> He can plays football. → <strong>He can play football.</strong><br><span class="note">How to answer: rewrite the complete corrected sentence, not just the missing word.</span></div><div id="g3"></div></div>
+</section>
+<div class="actions"><button id="submit" onclick="submitAnswers()">Submit answers</button><button id="reset" onclick="resetQuiz()">Try again</button></div>
+<div id="result" aria-live="polite"></div>
+</main>
+<script>
+const items=[];
+function mc(container,id,text,opts,answer){
+ const el=document.createElement('div');el.className='q';
+ el.innerHTML=`<p>${text}</p><div class="choices">${opts.map((x,i)=>`<label class="choice"><input type="radio" name="${id}" value="${x.replace(/"/g,'&quot;')}"><span>${x}</span></label>`).join('')}</div><div class="feedback" id="fb-${id}"></div>`;
+ document.getElementById(container).appendChild(el);items.push({id,kind:'radio',answer});
+}
+function textQ(container,id,text,answer){
+ const el=document.createElement('div');el.className='q';
+ el.innerHTML=`<p>${text}</p><input type="text" id="${id}" autocomplete="off" placeholder="Type your answer here"><div class="feedback" id="fb-${id}"></div>`;
+ document.getElementById(container).appendChild(el);items.push({id,kind:'text',answer});
+}
+function selectQ(container,id,text,opts,answer){
+ const shuffled=[...opts].sort(()=>Math.random()-0.5);
+ const el=document.createElement('div');el.className='q';
+ el.innerHTML=`<p>${text}</p><select id="${id}"><option value="">Select an answer…</option>${shuffled.map(x=>`<option>${x}</option>`).join('')}</select><div class="feedback" id="fb-${id}"></div>`;
+ document.getElementById(container).appendChild(el);items.push({id,kind:'select',answer});
+}
+const vocab1=[
+["My brother goes to the gym to _____.",["keep fit","forget","wait","find"],"keep fit"],
+["We often _____ after work and have a drink together.",["meet for a coffee","run a race","do exercise","look for"],"meet for a coffee"],
+["The weather is not sunny or rainy. It changes often. It is _____.",["cloudy","changeable","foggy","hot"],"changeable"],
+["You cannot park your car here because there isn't a _____.",["season","parking space","competition","city centre"],"parking space"],
+["There is a lot of water in the air and it is difficult to see. It is _____.",["sunny","windy","foggy","hot"],"foggy"],
+["To stay healthy, you should _____ regularly.",["do exercise","call","forget","wait"],"do exercise"],
+["The shops are usually busy in the _____.",["city centre","parking space","season","practice"],"city centre"],
+["Please _____ your friend and tell her the news.",["find","call","remember","wait"],"call"]
+];
+vocab1.forEach((q,i)=>mc('v1','v1_'+i,`${i+1}. ${q[0]}`,q[1],q[2]));
+const vocab2=[
+["To take part in a running competition: r_______ a r_______","run a race"],
+["To search for something: l_______ f_______","look for"],
+["To stay healthy: k_______ f_______","keep fit"],
+["To speak with someone: t_______","talk"],
+["To use a telephone to contact someone: c_______","call"],
+["To do something many times to improve: p_______","practice"],
+["A place where cars can be left: p_______ s_______","parking space"],
+["To have something in your mind and not forget it: r_______","remember"]
+];
+vocab2.forEach((q,i)=>textQ('v2','v2_'+i,`${i+1}. ${q[0]}`,q[1]));
+const vocab3=[
+["first, second, ________, fourth","third"],
+["fourth, fifth, ________, seventh","sixth"],
+["ninth, tenth, ________, twelfth","eleventh"],
+["first, ________, third, fourth","second"],
+["February, ________, April, May","March"],
+["February, March, ________, May","April"],
+["spring, summer, ________, winter","autumn"],
+["winter, ________, spring, summer","autumn"]
+];
+vocab3.forEach((q,i)=>textQ('v3','v3_'+i,`${i+1}. ${q[0]}`,q[1]));
+const boxWords=["sunny","parking space","keep fit","city centre","competition","valuable"];
+const vocab4=[
+["It is _____ today, so let's go to the park.","sunny"],
+["We need to find a _____ before we go into the shopping mall.","parking space"],
+["I walk or ride my bike every day to _____.","keep fit"],
+["There are many shops and restaurants in the _____.","city centre"],
+["Our class is taking part in an English _____ next week.","competition"],
+["This ring is made of gold, so it is very _____.","valuable"]
+];
+vocab4.forEach((q,i)=>selectQ('v4','v4_'+i,`${i+1}. ${q[0]}`,boxWords,q[1]));
+const grammar1=[
+["My sister _____ speak French, but I _____.",["can / can't","cans / can't","can to / can"],"can / can't"],
+["_____ you play the guitar?",["Do","Are","Can"],"Can"],
+["He _____ to the gym every Saturday.",["go","goes","going"],"goes"],
+["They _____ like cold weather.",["doesn't","don't","aren't"],"don't"],
+["Look! It _____ at the moment.",["rains","is raining","rain"],"is raining"],
+["I can see Anna. I can see _____.",["she","her","he"],"her"]
+];
+grammar1.forEach((q,i)=>mc('g1','g1_'+i,`${i+1}. ${q[0]}`,q[1],q[2]));
+const grammar2=[
+["usually / I / walk / to school","I usually walk to school."],
+["can / your brother / swim / ?","Can your brother swim?"],
+["is / Dad / making / dinner / now","Dad is making dinner now."],
+["doesn't / she / like / coffee","She doesn't like coffee."],
+["they / are / watching / a film / at the moment","They are watching a film at the moment."],
+["do / where / you / live / ?","Where do you live?"]
+];
+grammar2.forEach((q,i)=>textQ('g2','g2_'+i,`${i+1}. ${q[0]}`,q[1]));
+const grammar3=[
+["She can speaks German.","She can speak German."],
+["He don't like hot weather.","He doesn't like hot weather."],
+["Does your sister works in a bank?","Does your sister work in a bank?"],
+["I am usually walk to school.","I usually walk to school."],
+["They is playing football now.","They are playing football now."],
+["Mum cooking dinner at the moment.","Mum is cooking dinner at the moment."]
+];
+grammar3.forEach((q,i)=>textQ('g3','g3_'+i,`${i+1}. ${q[0]}`,q[1]));
+function normalize(s){return s.toLowerCase().trim().replace(/[.!?]+$/,'').replace(/\s+/g,' ').replace(/[’]/g,"'")}
+function current(q){const el=document.getElementById(q.id);return q.kind==='radio'?(document.querySelector(`input[name="${q.id}"]:checked`)||{}).value||'':el.value}
+function updateProgress(){let n=0;items.forEach(q=>{if(current(q).trim())n++});document.getElementById('progressText').textContent=`${n} / ${items.length} questions answered`;document.getElementById('bar').style.width=(n/items.length*100)+'%'}
+function submitAnswers(){
+ let score=0,answered=0;
+ items.forEach(q=>{
+  const val=current(q);if(val.trim())answered++;
+  const correct=q.kind==='text'?normalize(val)===normalize(q.answer):val===q.answer;
+  if(correct)score++;
+  const fb=document.getElementById('fb-'+q.id);
+  if(!val.trim()){fb.textContent=`Not answered. Correct answer: ${q.answer}`;fb.className='feedback no'}
+  else if(correct){fb.textContent='Correct!';fb.className='feedback ok'}
+  else{fb.textContent=`Incorrect. Correct answer: ${q.answer}`;fb.className='feedback no'}
+ });
+ const result=document.getElementById('result');result.style.display='block';
+ result.textContent=`Your score: ${score} / ${items.length}  •  Answered: ${answered} / ${items.length}`;
+ result.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function resetQuiz(){
+ document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);
+ document.querySelectorAll('input[type=text],select').forEach(x=>x.value='');
+ document.querySelectorAll('.feedback').forEach(x=>x.textContent='');
+ document.getElementById('result').style.display='none';updateProgress();window.scrollTo({top:0,behavior:'smooth'});
+}
+document.addEventListener('change',updateProgress);document.addEventListener('input',updateProgress);updateProgress();
+</script></body></html>
